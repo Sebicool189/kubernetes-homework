@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kubernetes Homework - BHS9W8</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; }
+        button { padding: 10px 16px; margin: 6px 4px; cursor: pointer; font-size: 14px; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 6px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Two-Tier Web Application (BHS9W8)</h1>
+    <div>
+        <button onclick="callApi('/api/message')">Get Message (/api/message)</button>
+        <button onclick="callApi('/api/info')">Get Backend Info (/api/info)</button>
+        <button onclick="callApi('/api/compute?seconds=3')">Run Compute 3s (/api/compute)</button>
+    </div>
+    <h3>Response:</h3>
+    <pre id="output">Click a button to test the backend...</pre>
+    <script>
+        async function callApi(url) {
+            const out = document.getElementById('output');
+            out.textContent = 'Loading...';
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                out.textContent = JSON.stringify(data, null, 2);
+            } catch (err) {
+                out.textContent = 'Error: ' + err;
+            }
+        }
+    </script>
+</body>
+</html>
