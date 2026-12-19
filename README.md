@@ -219,7 +219,7 @@ release "webapp" uninstalled
 | Kísérlet | requestInterval / computeDuration / concurrentRequests | Megfigyelt eredmény |
 |---|---|---|
 | Alacsony | 10 / 1 / 1 | ~17-28% CPU, 2 Python replika |
-| Közepes | 7 / 1 / 1 | a HPA 3 replikára skálázott fel |
+| Közepes | 7 / 1 / 1 | a HPA 5 replikára skálázott fel |
 | Magas | 1 / 10 / 10 | ~466% CPU, a HPA a maximális 5 replikára skálázott fel |
 
 A terhelés megszüntetése után (visszaállítás 10 / 1 / 1-re) a HPA a stabilizációs ablak lejárta után visszaskálázta a Deploymentet 2 replikára (lásd a visszaskálázásról készült képernyőképet).
