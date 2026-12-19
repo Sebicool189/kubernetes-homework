@@ -1,10 +1,10 @@
-apiVersion: apps/v1
+﻿apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: python-backend
   namespace: {{ .Release.Namespace }}
 spec:
-  {{- if not .Values.hpa.enabled }}
+  {{- if or (not .Values.hpa.enabled) (not (lookup "apps/v1" "Deployment" .Release.Namespace "python-backend")) }}
   replicas: {{ .Values.python.replicas }}
   {{- end }}
   selector:
